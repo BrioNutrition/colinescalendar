@@ -270,7 +270,7 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
 <script>
 {
   // Un tiroir ne s'ouvre qu'à partir de son jour de décembre.
-  const VERROUILLAGE = false;
+  const VERROUILLAGE = false; // toutes les cases s'ouvrent : c'est Coline qui joue le jeu
   const ANNEE = 2026;
   const DATE_SIMULEE = null; // ex. new Date(2026, 11, 1) pour essayer un autre jour
   const maintenant = () => { const r = new Date(); if (!DATE_SIMULEE) return r; const d = new Date(DATE_SIMULEE); d.setHours(r.getHours(), r.getMinutes(), r.getSeconds()); return d; };
@@ -1906,17 +1906,7 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
   // ---------- Finale : le cadenas s'ouvre et révèle le jour 25 ----------
   const finale = $('finale');
   function montrerFinale(direct) {
-    const d = maintenant(), noel = d.getFullYear() > ANNEE || (d.getMonth() === 11 && d.getDate() >= 25);
-    const q = (c) => finale.querySelector(c);
-    if (noel) {
-      q('.t25').textContent = 'Cadeau surprise !';
-      q('.enigme25').textContent = '« Le calendrier est fini… mais l\u2019histoire continue. Écoute bien : chaque note y cache un piège, chaque mesure un frisson. Une dernière partition, jouée rien que pour toi. »';
-      q('.qui25').style.display = '';
-    } else {
-      q('.t25').textContent = 'Reviens demain !';
-      q('.enigme25').textContent = '« Le cadenas s\u2019est ouvert… mais ce qui se cache derrière la rosace ne se dévoilera que le 25 décembre. Une dernière surprise t\u2019attend. »';
-      q('.qui25').style.display = 'none';
-    }
+    // le cadeau du 25 se dévoile tout de suite, sans « reviens demain »
     finale.classList.remove('on', 'ferme', 'direct'); void finale.offsetWidth; finale.classList.add('on');
     if (direct) finale.classList.add('direct');
     setTimeout(() => $('fermer25').focus({ preventScroll: true }), direct ? 1100 : 2900);
