@@ -272,7 +272,7 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
   // Un tiroir ne s'ouvre qu'à partir de son jour de décembre.
   const VERROUILLAGE = false;
   const ANNEE = 2026;
-  const DATE_SIMULEE = new Date(2026, 11, 24); // ex. new Date(2026, 11, 1) pour essayer un autre jour
+  const DATE_SIMULEE = null; // ex. new Date(2026, 11, 1) pour essayer un autre jour
   const maintenant = () => { const r = new Date(); if (!DATE_SIMULEE) return r; const d = new Date(DATE_SIMULEE); d.setHours(r.getHours(), r.getMinutes(), r.getSeconds()); return d; };
   // numéro du tiroir à ouvrir aujourd'hui (0 hors du 1er au 24 décembre)
   const jourDuJour = () => { const d = maintenant(); return d.getFullYear() === ANNEE && d.getMonth() === 11 && d.getDate() <= 24 ? d.getDate() : 0; };
@@ -315,7 +315,7 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
   const ESSAIS = 3;
 
   // ---------- Mémoire : essais, trouvé, terminé ----------
-  const CLE = 'coline-calendar-demo';
+  const CLE = 'coline-calendar-demo-2';
   let etats = {};
   const CHRONO = false; // affiche le temps de chaque étape du chargement (démo)
   const etapes = []; let tEtape = 0;
@@ -325,12 +325,12 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
     if (window.progresLancement) window.progresLancement(PROG[nom] || 0);
     return new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
   };
-  const MEMOIRE = false; // la démo ne retient rien : tous les tiroirs sont refermés à chaque visite
+  const MEMOIRE = true; // la démo ne retient rien : tous les tiroirs sont refermés à chaque visite
   try { etats = MEMOIRE ? JSON.parse(localStorage.getItem(CLE)) || {} : {}; } catch (e) { etats = {}; }
   const sauver = () => { if (!MEMOIRE) return; try { localStorage.setItem(CLE, JSON.stringify(etats)); } catch (e) {} };
   const etat = (n) => etats[n] || (etats[n] = { essais: 0, trouve: false, fini: false });
   const estFini = (n) => !!(etats[n] && etats[n].fini);
-  const PRE_OUVERTS = 23; // tiroirs déjà ouverts d'office (démo)
+  const PRE_OUVERTS = 0; // tiroirs déjà ouverts d'office (démo)
   for (let n = 1; n <= PRE_OUVERTS; n++) etat(n).fini = true;
   const autorise = (n) => !VERROUILLAGE || maintenant().getTime() >= new Date(ANNEE, 11, n).getTime();
 
