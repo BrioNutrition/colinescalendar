@@ -6,7 +6,14 @@
 <title>Coline's Calendar · démo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/combine/npm/three@0.128.0/build/three.min.js,npm/three@0.128.0/examples/js/controls/OrbitControls.min.js,npm/three@0.128.0/examples/js/shaders/CopyShader.min.js,npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.min.js,npm/three@0.128.0/examples/js/postprocessing/EffectComposer.min.js,npm/three@0.128.0/examples/js/postprocessing/ShaderPass.min.js,npm/three@0.128.0/examples/js/postprocessing/RenderPass.min.js,npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.min.js,npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.min.js">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#120a1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icone-180.png">
 <link rel="preload" href="../belle.otf" as="font" type="font/otf" crossorigin>
 <style>
 /* VOICE: un objet artisanal, tendre, qu'on a envie de toucher.
@@ -160,6 +167,9 @@ img,svg{-webkit-user-drag:none;user-drag:none}
 .finale.direct .carte25{animation-delay:.05s}
 .finale.direct .n25{animation-delay:.2s!important}.finale.direct .t25{animation-delay:.35s!important}.finale.direct .orne25{animation-delay:.45s!important}
 .finale.direct .enigme25{animation-delay:.55s!important}.finale.direct .qui25{animation-delay:.7s!important}.finale.direct .carte25 .btn.clair{animation-delay:.85s!important}
+.toast.on{animation:toastIn .45s cubic-bezier(.2,.9,.3,1) both}.toast.sort{animation:toastOut .3s ease both}
+@keyframes toastIn{from{opacity:0;transform:scale(.82)}70%{transform:scale(1.03)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:scale(.94)}}
 </style>
 </head>
 <body>
@@ -168,7 +178,7 @@ img,svg{-webkit-user-drag:none;user-drag:none}
 // progression du lancement : bibliothèques + textures (45 %), puis construction de la scène (jusqu'à 100 %)
 (function () {
   let fait = 0, pMax = 0, tournees = 0, finFeuille = 0;
-  const TOTAL = 72, pages = document.querySelectorAll('#chargement .pages b'), barre = document.getElementById('barre'), pc = document.getElementById('pourcent');
+  const TOTAL = 59, pages = document.querySelectorAll('#chargement .pages b'), barre = document.getElementById('barre'), pc = document.getElementById('pourcent');
   window.progresLancement = (p) => {
     if (p <= pMax) return; pMax = Math.min(1, p);
     barre.style.transform = 'scaleX(' + Math.max(0.02, pMax) + ')';
@@ -255,20 +265,7 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
 <div class="toast" id="toast" role="status"></div>
 
 <!-- bibliothèques 3D : chargées pendant que le petit calendrier se feuillette -->
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/BokehShader.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/BokehPass.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lights/LightProbeGenerator.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js" onload="avance()"></script>
-<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" onload="avance()"></script>
+<script src="https://cdn.jsdelivr.net/combine/npm/three@0.128.0/build/three.min.js,npm/three@0.128.0/examples/js/controls/OrbitControls.min.js,npm/three@0.128.0/examples/js/shaders/CopyShader.min.js,npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.min.js,npm/three@0.128.0/examples/js/postprocessing/EffectComposer.min.js,npm/three@0.128.0/examples/js/postprocessing/ShaderPass.min.js,npm/three@0.128.0/examples/js/postprocessing/RenderPass.min.js,npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.min.js,npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.min.js" onload="avance()"></script>
 <script>
 {
   // Un tiroir ne s'ouvre qu'à partir de son jour de décembre.
@@ -312,7 +309,7 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
   const hasard = (a, b) => a + Math.random() * (b - a);
   const M = window.Motion && window.Motion.animate ? window.Motion : null;
   const calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const anime = !!M && !calme;
+  const anime = !calme; // toutes les animations d'interface sont en CSS
   const voile = $('voile'), toast = $('toast'), fiche = document.querySelector('.fiche'), refermerBtn = $('refermer');
   const ESSAIS = 3;
 
@@ -581,11 +578,11 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
       + '<svg class="orne" width="130" height="12" viewBox="0 0 130 12" aria-hidden="true"><path d="M4 6H52M78 6H126" stroke="#b8893a" stroke-width="1.2" stroke-linecap="round"></path><circle cx="65" cy="6" r="4.5" fill="#a8283a"></circle><circle cx="65" cy="5.6" r="2.6" fill="#c9384c"></circle><path d="M57 8c2 2 4 2 5.5 .8M73 8c-2 2-4 2-5.5 .8" stroke="#3f6b3a" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg>';
     toast.setAttribute('aria-label', 'Patience, le tiroir ' + n + ' s’ouvrira le ' + n + ' décembre.');
     toast.classList.add('on');
-    if (anime) M.animate(toast, { opacity: [0, 1], scale: [0.82, 1.03, 1] }, { duration: 0.45, ease: [0.2, 0.9, 0.3, 1] });
+    toast.classList.remove('sort'); void toast.offsetWidth;
     clearTimeout(minuteur);
     minuteur = setTimeout(async () => {
-      if (anime) await M.animate(toast, { opacity: [1, 0], scale: [1, 0.94] }, { duration: 0.3 });
-      toast.classList.remove('on');
+      toast.classList.add('sort'); await pause(300);
+      toast.classList.remove('on', 'sort');
     }, 2600);
   }
 
@@ -1082,52 +1079,6 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
       t.position.set(x, y, avant + t.userData.base);
       chateau.add(t); tiroirs.push(t);
     }
-    // ---- Enveloppe scellée et sa lettre ----
-    const cEnv = toile(512, 352);
-    {
-      const g = cEnv.getContext('2d'), w = 512, h = 352;
-      g.fillStyle = '#efe2c6'; g.fillRect(0, 0, w, h);
-      for (let i = 0; i < 900; i++) { g.strokeStyle = 'rgba(120,90,50,' + hasard(0.02, 0.07) + ')'; g.lineWidth = 0.6; const x = hasard(0, w), y = hasard(0, h); g.beginPath(); g.moveTo(x, y); g.lineTo(x + hasard(-7, 7), y + hasard(-7, 7)); g.stroke(); }
-      g.fillStyle = 'rgba(110,75,35,.07)';
-      g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.47, h * 0.56); g.lineTo(0, h); g.fill();
-      g.beginPath(); g.moveTo(w, 0); g.lineTo(w * 0.53, h * 0.56); g.lineTo(w, h); g.fill();
-      g.fillStyle = 'rgba(110,75,35,.045)'; g.beginPath(); g.moveTo(0, h); g.lineTo(w / 2, h * 0.44); g.lineTo(w, h); g.fill();
-      g.strokeStyle = 'rgba(110,75,35,.3)'; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(0, h); g.lineTo(w / 2, h * 0.44); g.lineTo(w, h); g.stroke();
-      g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.47, h * 0.56); g.moveTo(w, 0); g.lineTo(w * 0.53, h * 0.56); g.stroke();
-      const vg = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(110,70,25,.18)');
-      g.fillStyle = vg; g.fillRect(0, 0, w, h); grain(g, w, h, 8);
-    }
-    const cCire = toile(256, 256);
-    {
-      const g = cCire.getContext('2d'), c = 128;
-      const rg = g.createRadialGradient(c - 20, c - 24, 10, c, c, 128); rg.addColorStop(0, '#c7303f'); rg.addColorStop(1, '#6d0d18');
-      g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
-      g.strokeStyle = 'rgba(60,5,12,.7)'; g.lineWidth = 6; g.beginPath(); g.arc(c, c, 92, 0, Math.PI * 2); g.stroke();
-      g.strokeStyle = 'rgba(255,170,170,.35)'; g.lineWidth = 3; g.beginPath(); g.arc(c - 2, c - 2, 90, Math.PI * 1.05, Math.PI * 1.6); g.stroke();
-      g.lineWidth = 7; g.strokeStyle = 'rgba(60,5,12,.8)';
-      [[40, 0.2, 4.6], [27, 1.3, 5.6], [14, 2.4, 6.6]].forEach(([r, a0, a1]) => { g.beginPath(); g.arc(c, c - 6, r, a0, a1); g.stroke(); });
-      g.beginPath(); g.moveTo(c, c + 34); g.lineTo(c, c + 70); g.stroke();
-      g.beginPath(); g.ellipse(c - 20, c + 58, 16, 7, -0.5, 0, Math.PI * 2); g.stroke();
-      grain(g, 256, 256, 14);
-    }
-    const papier = std({ color: col('#e9dcbf'), roughness: 0.85, envMapIntensity: 0.35 });
-    const papierDos = std({ map: versTexture(cEnv), roughness: 0.85, envMapIntensity: 0.35 });
-    const papierRabat = std({ color: col('#e3d2b0'), roughness: 0.85, side: T.DoubleSide, envMapIntensity: 0.35 });
-    const cireBord = new T.MeshPhysicalMaterial({ color: col('#7e1020'), roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.2 });
-    const cireDessus = new T.MeshPhysicalMaterial({ map: versTexture(cCire), bumpMap: versTexture(cCire, null, true), bumpScale: 0.004, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.2 });
-    const EW = 0.74, EH = 0.5;
-    const enveloppe = new T.Group();
-    enveloppe.add(new T.Mesh(new T.BoxGeometry(EW, EH, 0.012), [papier, papier, papier, papier, papierDos, papier]));
-    const lettre = new T.Mesh(new T.PlaneGeometry(0.66, 0.46), mat.carte); enveloppe.add(lettre);
-    const charniere = new T.Group(); charniere.position.set(0, EH / 2, 0.0075); enveloppe.add(charniere);
-    const tri = new T.Shape();
-    tri.moveTo(-EW / 2, 0); tri.lineTo(EW / 2, 0); tri.lineTo(0.035, -EH * 0.62); tri.quadraticCurveTo(0, -EH * 0.67, -0.035, -EH * 0.62); tri.lineTo(-EW / 2, 0);
-    const rabat = new T.Mesh(new T.ShapeGeometry(tri), papierRabat); charniere.add(rabat);
-    const cachet = new T.Mesh(new T.CylinderGeometry(0.066, 0.072, 0.016, 40), [cireBord, cireDessus, cireBord]);
-    cachet.rotation.x = Math.PI / 2; cachet.position.set(0, -EH * 0.6, 0.009); charniere.add(cachet);
-    enveloppe.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    const ENV_REPOS = { y: -DH / 2 + 0.075, z: -0.48, rx: -Math.PI / 2 };
 
     // Rectangle à l'écran de la lettre 3D (pour passer le relais à la fiche HTML)
     const coin = new T.Vector3();
@@ -1558,7 +1509,7 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
     const baieLum = new T.DirectionalLight(col('#8d86ff').getHex(), 0.18); baieLum.position.set(0, 4, -10); scene.add(baieLum);
 
     // ================= LUMIÈRE =================
-    const ciel = new T.HemisphereLight(col('#9a82e6').getHex(), col('#3a1838').getHex(), 0.3); scene.add(ciel);
+    const ciel = new T.HemisphereLight(col('#9a82e6').getHex(), col('#3a1838').getHex(), 0.17); scene.add(ciel); // remplace la sonde de lumière (chargement plus rapide)
     const spot = new T.SpotLight(col('#ffd6a6').getHex(), 1.3, 30, 0.42, 0.9, 1.1);
     spot.position.set(5, 17, 11); spot.target.position.set(0, 4.5, 0); scene.add(spot.target);
     spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048);
@@ -1631,7 +1582,7 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
       return m;
     }
     const convertir = (racine) => racine.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(enToon); });
-    convertir(scene); convertir(enveloppe);
+    convertir(scene);
     const contour = null;
 
     // ================= ILLUMINATION GLOBALE =================
@@ -2013,5 +1964,6 @@ window.texCuites = Array.from({ length: 58 }, (_, i) => { const im = new Image()
   }
 }
 </script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));</script>
 </body>
 </html>
